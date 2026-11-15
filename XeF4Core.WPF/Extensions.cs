@@ -30,7 +30,7 @@ public static class Extensions
             "System.Windows.ResourceReferenceExpression"
         );
         var Ctor = resourceRefType.GetConstructor(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, [typeof(object)], null);
-        DynamicMethod Factory = new DynamicMethod(
+        DynamicMethod Factory = new(
             "ResourceReferenceFactory",
             typeof(object),
             [typeof(object)],

@@ -8,7 +8,7 @@ namespace XeF4Core
     /// 表示一个包装，包装任意类型为值。值不可为空。
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public readonly struct ValueBoxer<T>:IEquatable<ValueBoxer<T>> where T : notnull
+    public readonly struct ValueBoxer<T> : IEquatable<ValueBoxer<T>> where T : notnull
     {
 #pragma warning disable CS1591
         public ValueBoxer(T value)
@@ -39,14 +39,10 @@ namespace XeF4Core
         }
         public bool Equals(ValueBoxer<T> other)
         {
-            if(Value is IEquatable<T> value)
-            {
+            if (Value is IEquatable<T> value)
                 return value.Equals(other.Value);
-            }
             else
-            {
                 return Value.Equals(other.Value);
-            }
         }
         public override int GetHashCode()
         {

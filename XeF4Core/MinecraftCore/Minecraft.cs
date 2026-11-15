@@ -81,7 +81,7 @@ public class Minecraft : IDisposable
     }
     private void ChangeJson()
     {
-        File.WriteAllText(JsonPath.FullName, JsonSerializer.Serialize(MinecraftJson,JsonExtensions.MyJsonOptions));
+        File.WriteAllText(JsonPath.FullName, JsonSerializer.Serialize(MinecraftJson, JsonExtensions.MyJsonOptions));
         _LastJsonChanged = JsonPath.LastWriteTime;
     }
     private void RefreshJson()
@@ -109,7 +109,7 @@ public class Minecraft : IDisposable
     /// </summary>
     /// <returns></returns>
     public bool IsAvailable => JsonPath.Exists && Path.GetExtension(JsonPath.Name) is ".json" && !_disposed && Minecrafts.ContainsValue(this);
-    private Minecraft(FileInfo jsonPath,string fullPath)
+    private Minecraft(FileInfo jsonPath, string fullPath)
     {
         Minecrafts.Add(fullPath, this);
         VersionPath = jsonPath.Directory;
@@ -133,7 +133,7 @@ public class Minecraft : IDisposable
             "old_beta" => BuildType.Beta,
             _ => BuildType.Release
         };
-        
+
     }
     private static Dictionary<string, Minecraft> Minecrafts = new();
     /// <summary>
@@ -167,120 +167,7 @@ public class Minecraft : IDisposable
     /// <returns></returns>
     /// <exception cref="JsonException"></exception>
     public IMyTask FileChecks() => FileChecks(DefaultDownloader ?? throw new NullReferenceException("请使用FileChecks(Downloader)函数"));
-    #region 下载任务
-    private class FileCheckTask : IMyTask
-    {
-        public double Progress
-        {
-            get
-            {
-                double progress = 0;
-                lock (downloads)
-                {
-                    if (downloads.Count == 0) return 1;
-                    foreach (var download in downloads)
-                    {
-                        if (download.Progress is not double.NaN)
-                            progress += download.Progress;
-                    }
-                    progress /= downloads.Count;
-                }
-                return progress;
-            }
-        }
-        public List<DownloadTask> downloads { get; } = new();
-        public string Name { get; } = "文件校验";
-        public Task Task
-        {
-            get
-            {
-                lock (downloads)
-                    if (_Task is null)
-                    {
-                        List<Task> tasks = new();
-                        foreach (var download in downloads)
-                        {
-                            tasks.Add(download.WaitAsync());
-                        }
-                        _Task = Task.WhenAll(tasks);
-                    }
-                return _Task;
-            }
-        }
-        private Task? _Task = null;
-        public TaskAwaiter GetAwaiter()
-        {
-            if (Task is null) throw new NullReferenceException();
-            return Task.GetAwaiter();
-        }
-        public void Wait()
-        {
-            if (Task is null) throw new NullReferenceException();
-            Task.Wait();
-        }
-        public Task WaitAsync()
-        {
-            if (Task is null) throw new NullReferenceException();
-            return Task;
-        }
-    }
-    private class AssetsDownloadTask : IMyTask
-    {
-        public double Progress
-        {
-            get
-            {
-                double progress = 0;
-                lock (downloads)
-                {
-                    if (downloads.Count == 0) return 1;
-                    foreach (var download in downloads)
-                    {
-                        if (download.Progress is not double.NaN)
-                            progress += download.Progress;
-                    }
-                    progress /= downloads.Count;
-                }
-                return progress;
-            }
-        }
-        public List<DownloadTask> downloads { get; } = new();
-        public string Name { get; } = "文件校验";
-        public Task Task
-        {
-            get
-            {
-                lock (downloads)
-                    if (_Task is null)
-                    {
-                        List<Task> tasks = new();
-                        foreach (var download in downloads)
-                        {
-                            tasks.Add(download.WaitAsync());
-                        }
-                        _Task = Task.WhenAll(tasks);
-                    }
-                return _Task;
-            }
-        }
-        private Task? _Task = null;
-        public TaskAwaiter GetAwaiter()
-        {
-            if (Task is null) throw new NullReferenceException();
-            return Task.GetAwaiter();
-        }
-        public void Wait()
-        {
-            if (Task is null) throw new NullReferenceException();
-            Task.Wait();
-        }
-        public Task WaitAsync()
-        {
-            if (Task is null) throw new NullReferenceException();
-            return Task;
-        }
-    }
-    #endregion
+    
     /// <summary>
     /// 进行文件校验补全
     /// </summary>
@@ -354,7 +241,7 @@ public class Minecraft : IDisposable
     public IMyTask AssetsChecks(Downloader downloader)
     {
         ThrowIfNotAvailable();
-        AssetsDownloadTask assetsCheck = new();
+        AssetsCheckTask assetsCheck = new();
         if (MinecraftJson.AssetIndex is not null)
         {
             //1、解析映射
@@ -532,6 +419,30 @@ public class Minecraft : IDisposable
     private CancellationTokenSource Cancellation { get; set; } = new();
 
     /// <summary>
+    /// 下载任务
+    /// </summary>
+    public class MinecraftDownloadTask : IMyTaskList
+    {
+#pragma warning disable CS1591 // 缺少对公共可见类型或成员的 XML 注释
+        public IReadOnlyCollection<IMyTask> Children => _tasks;
+        internal readonly List<IMyTask> _tasks = [];
+        public double Progress { get; }
+        public string Name { get; set; } = "下载Minecraft";
+        internal readonly TaskCompletionSource<object?> Finishing = new();
+        private Task? Waiter = null;
+        public TaskAwaiter GetAwaiter() => (Finishing.Task as Task).GetAwaiter();
+
+        public void Wait() => Finishing.Task.Wait();
+        public Task WaitAsync()
+        {
+            Waiter ??= Task.Run(async () => { await Finishing.Task; });
+            return Waiter;
+        }
+        internal readonly TaskCompletionSource<Minecraft> Mc = new();
+        public Minecraft Minecraft => Mc.Task.Result;
+#pragma warning restore CS1591 // 缺少对公共可见类型或成员的 XML 注释
+    }
+    /// <summary>
     /// 下载一个版本
     /// </summary>
     /// <param name="version">版本</param>
@@ -699,30 +610,4 @@ public interface IMinecraftRunnerExtra
     /// 拓展中的特性。可标明启用或不启用。
     /// </summary>
     public KeyValuePair<string, bool>[]? Features { get; }
-}
-
-/// <summary>
-/// 下载任务
-/// </summary>
-public class MinecraftDownloadTask : IMyTaskList
-{
-#pragma warning disable CS1591 // 缺少对公共可见类型或成员的 XML 注释
-    IReadOnlyList<IMyTask> IMyTaskList.Children => _tasks;
-    internal readonly List<IMyTask> _tasks = [];
-    public double Progress { get; }
-    public string Name { get; set; } = "下载Minecraft";
-    internal readonly TaskCompletionSource<object?> Finishing = new();
-    private Task? Waiter = null;
-    public TaskAwaiter GetAwaiter() => (Finishing.Task as Task).GetAwaiter();
-
-    public void Wait() => Finishing.Task.Wait();
-    public Task WaitAsync()
-    {
-        Waiter ??= Task.Run(async () => { await Finishing.Task; });
-        return Waiter;
-    }
-    internal readonly TaskCompletionSource<Minecraft> Mc = new();
-    public Minecraft Minecraft => Mc.Task.Result;
-
-#pragma warning restore CS1591 // 缺少对公共可见类型或成员的 XML 注释
 }

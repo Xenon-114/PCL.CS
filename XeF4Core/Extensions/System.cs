@@ -771,9 +771,8 @@ public readonly struct Range : IEquatable<Range>
     /// <inheritdoc/>
     public override bool Equals(object value)
     {
-        if (value is Range)
+        if (value is Range range)
         {
-            Range range = (Range)value;
             if (range.Start.Equals(this.Start))
             {
                 return range.End.Equals(this.End);

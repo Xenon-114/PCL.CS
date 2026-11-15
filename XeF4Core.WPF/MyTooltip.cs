@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
@@ -54,7 +54,7 @@ public sealed class MyTooltip : DependencyObject
     private const int MaxContentWidth = 676;
     private const double TipFontSize = 12.5;
     private const double TipLineHeight = 17;
-    private const int AnimLength = 300;
+    private const int AnimLength = 100;
     private const int AnimExit = 80;
 
     private readonly Thickness _innerPad = new(12, 10, 12, 10);
@@ -74,7 +74,15 @@ public sealed class MyTooltip : DependencyObject
     /// <summary>
     /// 获取或设置<see cref="MyTooltip"/>获取ToolTip内容所依赖的属性。默认为<see cref="ToolTipService.ToolTipProperty"/>。
     /// </summary>
-    public DependencyProperty ToolTipContentProperty { get; set; } = ToolTipService.ToolTipProperty;
+    public DependencyProperty ToolTipContentProperty
+    {
+        get;
+        set
+        {
+            field = value;
+            _dpd = null;
+        }
+    } = ToolTipService.ToolTipProperty;
 
     #endregion
 
@@ -157,7 +165,7 @@ public sealed class MyTooltip : DependencyObject
     }
     private static void OnTooltipOpening(object sender, RoutedEventArgs e)
     {
-        if(sender is not FrameworkElement fElement) return;
+        if (sender is not FrameworkElement fElement) return;
         for (FrameworkElement? cur = fElement; cur is not null; cur = _GetTreeParent(cur) as FrameworkElement)
             if (_roots.TryGetValue(cur, out _))
             {
@@ -188,11 +196,19 @@ public sealed class MyTooltip : DependencyObject
 
     #region 事件处理
 
+    private bool Moved = false;
+
     private void OnFollowTick()
     {
+        if (Moved)
+        {
+            Moved = false;
+            return;
+        }
         if (_flyout is not { IsOpen: true }) return;
         if (Target is null) return;
         _PlaceNear();
+        Moved = false;
     }
     private void OnMouseEnter(object sender, MouseEventArgs e)
     {
@@ -280,15 +296,10 @@ public sealed class MyTooltip : DependencyObject
             CloseStory.Children.Add(anim);
         }
 
-        BackEase backEase = new() { EasingMode = EasingMode.EaseOut, Amplitude = 0.4 };
 
         AddOpenAnim(1, nameof(UIElement.Opacity));
-        AddOpenAnim(1, "RenderTransform.ScaleX", backEase);
-        AddOpenAnim(1, "RenderTransform.ScaleY", backEase);
 
         AddCloseAnim(0, nameof(UIElement.Opacity));
-        AddCloseAnim(ScaleClosed, "RenderTransform.ScaleX");
-        AddCloseAnim(ScaleClosed, "RenderTransform.ScaleY");
         CloseStory.Completed += (s, e) => OnToolTipClosed();
     }
 
@@ -594,7 +605,7 @@ public sealed class MyTooltip : DependencyObject
     }
     private void _RemoveBindContent()
     {
-        _dpd ??= DependencyPropertyDescriptor.FromProperty(FrameworkElement.ToolTipProperty, typeof(FrameworkElement));
+        _dpd ??= DependencyPropertyDescriptor.FromProperty(ToolTipContentProperty, typeof(FrameworkElement));
         if (_dpdTarget is not null)
             _dpd.RemoveValueChanged(_dpdTarget, _OnContentChanged);
     }
@@ -629,7 +640,7 @@ public sealed class MyTooltip : DependencyObject
             InnerBlock.LineHeight = TipLineHeight;
             InnerBlock.MaxWidth = tipW;
             InnerBlock.Foreground = SystemColors.ControlTextBrush;
-            
+
             _shell.Child = tb;
         }
         else
@@ -658,6 +669,7 @@ public sealed class MyTooltip : DependencyObject
 
     private void _PlaceNear()
     {
+        Moved = true;
         if (!_root.IsLoaded && !_root.IsVisible) return;
         if (_flyout is null) return;
         var target = Target;
@@ -709,10 +721,14 @@ public sealed class MyTooltip : DependencyObject
             _flyout.PlacementRectangle = ToolTipService.GetPlacementRectangle(target);
 
             double offset = _flyout.HorizontalOffset;
-            _flyout.HorizontalOffset = offset + 0.000001;
-            _flyout.HorizontalOffset = offset;
+            if (___hasAdded)
+                _flyout.HorizontalOffset = offset + 0.000001;
+            else
+                _flyout.HorizontalOffset = offset;
+            ___hasAdded = !___hasAdded;
         }
     }
+    private bool ___hasAdded = false;
 
     #endregion
 

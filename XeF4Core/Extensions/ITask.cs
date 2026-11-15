@@ -50,7 +50,7 @@ public interface IMyTaskList : IMyTask
     /// <summary>
     /// 子任务
     /// </summary>
-    public IReadOnlyList<IMyTask> Children { get; }
+    public IReadOnlyCollection<IMyTask> Children { get; }
 }
 
 /// <summary>
@@ -62,7 +62,7 @@ public class MyTaskList : IMyTaskList
     /// 子任务
     /// </summary>
     public List<IMyTask> Children { get; } = new();
-    IReadOnlyList<IMyTask> IMyTaskList.Children => Children;
+    IReadOnlyCollection<IMyTask> IMyTaskList.Children => Children;
     /// <inheritdoc/>
     public double Progress
     {

@@ -78,7 +78,7 @@ namespace PCL.CS.Pages
         /// <exception cref="IndexOutOfRangeException"></exception>
         public static void ChangePageRight(int Index)
         {
-            if (Index <= 0) throw new IndexOutOfRangeException("页面索引不可为负");
+            if (Index < 0) throw new IndexOutOfRangeException("页面索引不可为负");
             MyPageTemplate Page = Pages[PageIndex];
             if (Index == Page.PgRightIndex) return;
             if (Index >= Page.PageRight.Count) throw new IndexOutOfRangeException("页面索引超出页面数量");

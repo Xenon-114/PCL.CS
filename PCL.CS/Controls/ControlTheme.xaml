@@ -15,167 +15,167 @@
                 <ControlTemplate TargetType="{x:Type local:MyMainWindow}">
                     <Grid>
                         <Rectangle x:Name="ResizerT"
-                                Stroke="{x:Null}"
-                                StrokeThickness="0.0001"
-                                Height="8"
-                                VerticalAlignment="Top"
-                                Margin="6,-8,6,0">
+                                   Stroke="{x:Null}"
+                                   StrokeThickness="0.0001"
+                                   Height="8"
+                                   VerticalAlignment="Top"
+                                   Margin="6,-8,6,0">
                             <Rectangle.Fill>
                                 <LinearGradientBrush EndPoint="0.5,1"
-                                        StartPoint="0.5,0">
+                                                     StartPoint="0.5,0">
                                     <GradientStop Color="#21000000"
-                                            Offset="1"/>
+                                                  Offset="1"/>
                                     <GradientStop Color="#11000000"
-                                            Offset="0.7"/>
+                                                  Offset="0.7"/>
                                     <GradientStop Color="#00000000"
-                                            Offset="0"/>
+                                                  Offset="0"/>
                                 </LinearGradientBrush>
                             </Rectangle.Fill>
                         </Rectangle>
                         <Rectangle x:Name="ResizerB"
-                                Stroke="{x:Null}"
-                                StrokeThickness="0.0001"
-                                Height="8"
-                                VerticalAlignment="Bottom"
-                                Margin="6,0,6,-8">
+                                   Stroke="{x:Null}"
+                                   StrokeThickness="0.0001"
+                                   Height="8"
+                                   VerticalAlignment="Bottom"
+                                   Margin="6,0,6,-8">
                             <Rectangle.Fill>
                                 <LinearGradientBrush EndPoint="0.5,1"
-                                        StartPoint="0.5,0">
+                                                     StartPoint="0.5,0">
                                     <GradientStop Color="#21000000"
-                                            Offset="0"/>
+                                                  Offset="0"/>
                                     <GradientStop Color="#11000000"
-                                            Offset="0.3"/>
+                                                  Offset="0.3"/>
                                     <GradientStop Color="#00000000"
-                                            Offset="1"/>
+                                                  Offset="1"/>
                                 </LinearGradientBrush>
                             </Rectangle.Fill>
                         </Rectangle>
                         <Rectangle x:Name="ResizerR"
-                                HorizontalAlignment="Right"
-                                Margin="0,6,-8,6"
-                                Stroke="{x:Null}"
-                                StrokeThickness="0.0001"
-                                Width="8">
+                                   HorizontalAlignment="Right"
+                                   Margin="0,6,-8,6"
+                                   Stroke="{x:Null}"
+                                   StrokeThickness="0.0001"
+                                   Width="8">
                             <Rectangle.Fill>
                                 <LinearGradientBrush EndPoint="1,0.5"
-                                        StartPoint="0,0.5">
+                                                     StartPoint="0,0.5">
                                     <GradientStop Color="#21000000"
-                                            Offset="0"/>
+                                                  Offset="0"/>
                                     <GradientStop Color="#11000000"
-                                            Offset="0.3"/>
+                                                  Offset="0.3"/>
                                     <GradientStop Color="#00000000"
-                                            Offset="1"/>
+                                                  Offset="1"/>
                                 </LinearGradientBrush>
                             </Rectangle.Fill>
                         </Rectangle>
                         <Rectangle x:Name="ResizerL"
-                                HorizontalAlignment="Left"
-                                Stroke="{x:Null}"
-                                Width="8"
-                                Margin="-8,6,0,6"
-                                StrokeThickness="0.0001">
+                                   HorizontalAlignment="Left"
+                                   Stroke="{x:Null}"
+                                   Width="8"
+                                   Margin="-8,6,0,6"
+                                   StrokeThickness="0.0001">
                             <Rectangle.Fill>
                                 <LinearGradientBrush EndPoint="1,0.5"
-                                        StartPoint="0,0.5">
+                                                     StartPoint="0,0.5">
                                     <GradientStop Color="#21000000"
-                                            Offset="1"/>
+                                                  Offset="1"/>
                                     <GradientStop Color="#11000000"
-                                            Offset="0.7"/>
+                                                  Offset="0.7"/>
                                     <GradientStop Color="#00000000"
-                                            Offset="0"/>
+                                                  Offset="0"/>
                                 </LinearGradientBrush>
                             </Rectangle.Fill>
                         </Rectangle>
                         <Rectangle x:Name="ResizerLT"
-                                HorizontalAlignment="Left"
-                                Stroke="{x:Null}"
-                                Width="14"
-                                StrokeThickness="0.0001"
-                                VerticalAlignment="Top"
-                                Height="14"
-                                Margin="-8,-8,0,0">
+                                   HorizontalAlignment="Left"
+                                   Stroke="{x:Null}"
+                                   Width="14"
+                                   StrokeThickness="0.0001"
+                                   VerticalAlignment="Top"
+                                   Height="14"
+                                   Margin="-8,-8,0,0">
                             <Rectangle.Fill>
                                 <RadialGradientBrush Center="1,1"
-                                        GradientOrigin="1,1"
-                                        RadiusX="1"
-                                        RadiusY="1">
+                                                     GradientOrigin="1,1"
+                                                     RadiusX="1"
+                                                     RadiusY="1">
                                     <GradientStop Color="#21000000"
-                                            Offset="0.428571"/>
+                                                  Offset="0.428571"/>
                                     <GradientStop Color="#11000000"
-                                            Offset="0.6"/>
+                                                  Offset="0.6"/>
                                     <GradientStop Color="#00000000"
-                                            Offset="1"/>
+                                                  Offset="1"/>
                                 </RadialGradientBrush>
                             </Rectangle.Fill>
                         </Rectangle>
                         <Rectangle x:Name="ResizerLB"
-                                HorizontalAlignment="Left"
-                                Stroke="{x:Null}"
-                                Width="14"
-                                StrokeThickness="0.0001"
-                                VerticalAlignment="Bottom"
-                                Height="14"
-                                Margin="-8,0,0,-8">
+                                   HorizontalAlignment="Left"
+                                   Stroke="{x:Null}"
+                                   Width="14"
+                                   StrokeThickness="0.0001"
+                                   VerticalAlignment="Bottom"
+                                   Height="14"
+                                   Margin="-8,0,0,-8">
                             <Rectangle.Fill>
                                 <RadialGradientBrush Center="1,0"
-                                        GradientOrigin="1,0"
-                                        RadiusX="1"
-                                        RadiusY="1">
+                                                     GradientOrigin="1,0"
+                                                     RadiusX="1"
+                                                     RadiusY="1">
                                     <GradientStop Color="#21000000"
-                                            Offset="0.428571"/>
+                                                  Offset="0.428571"/>
                                     <GradientStop Color="#11000000"
-                                            Offset="0.6"/>
+                                                  Offset="0.6"/>
                                     <GradientStop Color="#00000000"
-                                            Offset="1"/>
+                                                  Offset="1"/>
                                 </RadialGradientBrush>
                             </Rectangle.Fill>
                         </Rectangle>
                         <Rectangle x:Name="ResizerRB"
-                                HorizontalAlignment="Right"
-                                Stroke="{x:Null}"
-                                Width="14"
-                                StrokeThickness="0.0001"
-                                VerticalAlignment="Bottom"
-                                Height="14"
-                                Margin="0,0,-8,-8">
+                                   HorizontalAlignment="Right"
+                                   Stroke="{x:Null}"
+                                   Width="14"
+                                   StrokeThickness="0.0001"
+                                   VerticalAlignment="Bottom"
+                                   Height="14"
+                                   Margin="0,0,-8,-8">
                             <Rectangle.Fill>
                                 <RadialGradientBrush Center="0,0"
-                                        GradientOrigin="0,0"
-                                        RadiusX="1"
-                                        RadiusY="1">
+                                                     GradientOrigin="0,0"
+                                                     RadiusX="1"
+                                                     RadiusY="1">
                                     <GradientStop Color="#21000000"
-                                            Offset="0.428571"/>
+                                                  Offset="0.428571"/>
                                     <GradientStop Color="#11000000"
-                                            Offset="0.6"/>
+                                                  Offset="0.6"/>
                                     <GradientStop Color="#00000000"
-                                            Offset="1"/>
+                                                  Offset="1"/>
                                 </RadialGradientBrush>
                             </Rectangle.Fill>
                         </Rectangle>
                         <Rectangle x:Name="ResizerRT"
-                                HorizontalAlignment="Right"
-                                Stroke="{x:Null}"
-                                Width="14"
-                                StrokeThickness="0.0001"
-                                VerticalAlignment="Top"
-                                Height="14"
-                                Margin="0,-8,-8,0">
+                                   HorizontalAlignment="Right"
+                                   Stroke="{x:Null}"
+                                   Width="14"
+                                   StrokeThickness="0.0001"
+                                   VerticalAlignment="Top"
+                                   Height="14"
+                                   Margin="0,-8,-8,0">
                             <Rectangle.Fill>
                                 <RadialGradientBrush Center="0,1"
-                                        GradientOrigin="0,1"
-                                        RadiusX="1"
-                                        RadiusY="1">
+                                                     GradientOrigin="0,1"
+                                                     RadiusX="1"
+                                                     RadiusY="1">
                                     <GradientStop Color="#21000000"
-                                            Offset="0.428571"/>
+                                                  Offset="0.428571"/>
                                     <GradientStop Color="#11000000"
-                                            Offset="0.6"/>
+                                                  Offset="0.6"/>
                                     <GradientStop Color="#00000000"
-                                            Offset="1"/>
+                                                  Offset="1"/>
                                 </RadialGradientBrush>
                             </Rectangle.Fill>
                         </Rectangle>
                         <Grid Clip="{Binding ClipRect,RelativeSource={RelativeSource TemplatedParent}}"
-                                Background="{TemplateBinding Background}">
+                              Background="{TemplateBinding Background}">
                             <local:MyWinMain x:Name="MainW"/>
                             <Border Height="48"
                                     VerticalAlignment="Top"
@@ -190,7 +190,7 @@
     <!--#endregion-->
 
     <ControlTemplate x:Key="MyControlTemplate"
-            TargetType="Control">
+                     TargetType="Control">
         <ContentControl x:Name="VisualRoot"/>
     </ControlTemplate>
 
@@ -241,7 +241,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:MyTextBox}">
                     <Grid SnapsToDevicePixels="True"
-                            ToolTip="{TemplateBinding ToolTip}">
+                          ToolTip="{TemplateBinding ToolTip}">
                         <Grid.RowDefinitions>
                             <RowDefinition MinHeight="28"/>
                             <RowDefinition Height="Auto"/>
@@ -252,10 +252,10 @@
                                 Background="{TemplateBinding Background}"
                                 CornerRadius="3">
                             <ScrollViewer x:Name="PART_ContentHost"
-                                    RenderOptions.ClearTypeHint="Enabled"
-                                    BorderThickness="0"
+                                          RenderOptions.ClearTypeHint="Enabled"
+                                          BorderThickness="0"
                                           Margin="5,0,0,0"
-                                    Cursor="IBeam"/>
+                                          Cursor="IBeam"/>
                             <!-- 由于未知原因，TextView 会有 2,0 的 Margin -->
                         </Border>
                         <Border Margin="{TemplateBinding Padding}"
@@ -264,12 +264,12 @@
                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                 BorderThickness="0">
                             <TextBlock x:Name="PART_Hint"
-                                    Foreground="{DynamicResource ColorBrushGray4}"
-                                    Margin="7,0,0,0"
-                                    Padding="{TemplateBinding BorderThickness}"
-                                    FontSize="{TemplateBinding FontSize}"
-                                    FontFamily="Resources/#PCL English, Microsoft YaHei UI"
-                                    Text="{TemplateBinding Hint}"/>
+                                       Foreground="{DynamicResource ColorBrushGray4}"
+                                       Margin="7,0,0,0"
+                                       Padding="{TemplateBinding BorderThickness}"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       FontFamily="Resources/#PCL English, Microsoft YaHei UI"
+                                       Text="{TemplateBinding Hint}"/>
                         </Border>
                     </Grid>
                 </ControlTemplate>
@@ -285,10 +285,10 @@
                 <ControlTemplate TargetType="{x:Type local:MyBorder}">
                     <Grid>
                         <local:MyDropShadow CornerRadius="5.0"
-                                ShadowRadius="3.0"
-                                Opacity="{Binding ChromeOpacity,RelativeSource={RelativeSource TemplatedParent}}"
-                                Margin="-3,-3,-3,-4"
-                                Color="{Binding BorderColor,RelativeSource={RelativeSource TemplatedParent}}"/>
+                                            ShadowRadius="3.0"
+                                            Opacity="{Binding ChromeOpacity,RelativeSource={RelativeSource TemplatedParent}}"
+                                            Margin="-3,-3,-3,-4"
+                                            Color="{Binding BorderColor,RelativeSource={RelativeSource TemplatedParent}}"/>
                         <Border Background="{TemplateBinding Background}"
                                 CornerRadius="5.0"
                                 x:Name="PART_MainBorder">
@@ -314,8 +314,8 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <Grid Height="30"
-                                        Grid.Row="0"
-                                        x:Name="PART_Title">
+                                      Grid.Row="0"
+                                      x:Name="PART_Title">
                                     <TextBlock
                                         HorizontalAlignment="Left"
                                         x:Name="PART_TitleBlock"
@@ -323,11 +323,11 @@
                                         Margin="10,7,0,0"
                                         FontWeight="Bold"
                                         FontSize="13"
-                                            Text="{TemplateBinding Title}"
+                                        Text="{TemplateBinding Title}"
                                         IsHitTestVisible="False"/>
 
                                     <Path HorizontalAlignment="Right"
-                                            x:Name="PART_Arrow"
+                                          x:Name="PART_Arrow"
                                           Height="6"
                                           Width="10"
                                           Stretch="Uniform"
@@ -343,12 +343,12 @@
                                             Margin="-5,-5,-5,0"/>
                                 </Grid>
                                 <Grid ClipToBounds="True"
-                                        VerticalAlignment="Stretch"
-                                        Grid.Row="1">
+                                      VerticalAlignment="Stretch"
+                                      Grid.Row="1">
                                     <ContentPresenter Content="{TemplateBinding Content}"
-                                            Margin="0,0,0,-114514"
-                                            x:Name="PART_Content"
-                                            VerticalAlignment="Top"/>
+                                                      Margin="0,0,0,-114514"
+                                                      x:Name="PART_Content"
+                                                      VerticalAlignment="Top"/>
                                     <Control Height="{Binding ContentAnimHeight,RelativeSource={RelativeSource TemplatedParent}}"/>
                                 </Grid>
                             </Grid>
@@ -360,7 +360,7 @@
     </Style>
 
     <Style x:Key="MyThumb"
-            TargetType="Thumb">
+           TargetType="Thumb">
         <Setter Property="Stylus.IsPressAndHoldEnabled"
                 Value="false"/>
         <Setter Property="Template">
@@ -484,9 +484,9 @@
                                 RenderTransformOrigin="0.5,0.5"
                                 x:Name="PART_Border">
                             <ContentPresenter HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
-                                    Content="{TemplateBinding Content}"
-                                    Margin="{TemplateBinding ContentPadding}">
+                                              VerticalAlignment="Center"
+                                              Content="{TemplateBinding Content}"
+                                              Margin="{TemplateBinding ContentPadding}">
                             </ContentPresenter>
                         </Border>
                     </Border>
@@ -495,7 +495,7 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="ColorType"
-                    Value="Normal">
+                     Value="Normal">
                 <Setter Property="ColorBorderNormal"
                         Value="{DynamicResource ColorObject1}"/>
                 <Setter Property="ColorBorderHighlight"
@@ -504,7 +504,7 @@
                         Value="{DynamicResource ColorObject7}"/>
             </Trigger>
             <Trigger Property="ColorType"
-                    Value="HighLight">
+                     Value="HighLight">
                 <Setter Property="ColorBorderNormal"
                         Value="{DynamicResource ColorObject2}"/>
                 <Setter Property="ColorBorderHighlight"
@@ -513,7 +513,7 @@
                         Value="{DynamicResource ColorObject7}"/>
             </Trigger>
             <Trigger Property="ColorType"
-                    Value="Red">
+                     Value="Red">
                 <Setter Property="ColorBorderNormal"
                         Value="{DynamicResource ColorObjectRedDark}"/>
                 <Setter Property="ColorBorderHighlight"
@@ -544,20 +544,20 @@
                                   RenderTransformOrigin="0.5,0.5"
                                   Margin="12,0,0,0"
                                   Stretch="Uniform"
-                                    Data="{TemplateBinding Logo}"
+                                  Data="{TemplateBinding Logo}"
                                   Fill="{TemplateBinding Foreground}"
                                   MaxHeight="16"
-                                    MaxWidth="16"
+                                  MaxWidth="16"
                                   VerticalAlignment="Center">
                                 <Path.RenderTransform>
                                     <ScaleTransform ScaleX="{TemplateBinding LogoScale}"
-                                            ScaleY="{TemplateBinding LogoScale}"/>
+                                                    ScaleY="{TemplateBinding LogoScale}"/>
                                 </Path.RenderTransform>
                             </Path>
                             <TextBlock x:Name="LabText"
                                        VerticalAlignment="Center"
                                        Grid.Column="1"
-                                    Text="{TemplateBinding Text}"
+                                       Text="{TemplateBinding Text}"
                                        Foreground="{TemplateBinding Foreground}"
                                        Margin="8,0,12,0"
                                        Grid.ColumnSpan="2"
@@ -579,31 +579,31 @@
                     <Border CornerRadius="1000"
                             Background="Transparent">
                         <Path Stretch="Uniform"
-                                Margin="5"
-                                RenderTransformOrigin="0.5,0.5"
-                                Data="{TemplateBinding Logo}"
-                                x:Name="PART_Logo"/>
+                              Margin="5"
+                              RenderTransformOrigin="0.5,0.5"
+                              Data="{TemplateBinding Logo}"
+                              x:Name="PART_Logo"/>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
         <Style.Triggers>
             <Trigger Property="ColorType"
-                    Value="Color">
+                     Value="Color">
                 <Setter Property="ForeColorNormal"
                         Value="{DynamicResource ColorObject4}"/>
                 <Setter Property="ForeColorHighlight"
                         Value="{DynamicResource ColorObject2}"/>
             </Trigger>
             <Trigger Property="ColorType"
-                    Value="Black">
+                     Value="Black">
                 <Setter Property="ForeColorNormal"
                         Value="{DynamicResource ColorObjectGray3}"/>
                 <Setter Property="ForeColorHighlight"
                         Value="{DynamicResource ColorObjectGray1}"/>
             </Trigger>
             <Trigger Property="ColorType"
-                    Value="Red">
+                     Value="Red">
                 <Setter Property="ForeColorNormal"
                         Value="{DynamicResource ColorObjectRedLight}"/>
                 <Setter Property="ForeColorHighlight"
@@ -641,26 +641,26 @@
                                 CornerRadius="3"
                                 BorderThickness="1"/>
                         <ToggleButton Margin="0,0,1.5,0"
-                                Foreground="{Binding BorderBrush,ElementName=PART_Border}"
-                                IsTabStop="False"
-                                SnapsToDevicePixels="False"
-                                Focusable="False"
-                                IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}"
-                                ClickMode="Press"/>
+                                      Foreground="{Binding BorderBrush,ElementName=PART_Border}"
+                                      IsTabStop="False"
+                                      SnapsToDevicePixels="False"
+                                      Focusable="False"
+                                      IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}"
+                                      ClickMode="Press"/>
                         <ContentPresenter x:Name="PART_Content"
-                                Margin="8.5,0,21.5,0"
-                                IsHitTestVisible="False"
-                                VerticalAlignment="Center"
+                                          Margin="8.5,0,21.5,0"
+                                          IsHitTestVisible="False"
+                                          VerticalAlignment="Center"
                                           Content="{TemplateBinding SelectionBoxItem}"
                                           ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
                                           ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
                         <Popup x:Name="PART_Popup"
-                                SnapsToDevicePixels="True"
-                                VerticalOffset="-1.5"
-                                AllowsTransparency="True"
-                                IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                                Placement="Bottom"
-                                PopupAnimation="Fade">
+                               SnapsToDevicePixels="True"
+                               VerticalOffset="-1.5"
+                               AllowsTransparency="True"
+                               IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                               Placement="Bottom"
+                               PopupAnimation="Fade">
                             <Grid x:Name="PanPopup">
                                 <!--<Border Background="White" CornerRadius="3" />-->
                                 <Border x:Name="dropDownBorder"
@@ -671,13 +671,13 @@
                                         MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                         Background="{TemplateBinding PopupBackground}">
                                     <local:MyScrollViewer x:Name="DropDownScrollViewer"
-                                            PanningMode="VerticalOnly"
-                                            SnapsToDevicePixels="False"
-                                            ScrollViewer.CanContentScroll="False"
-                                            VerticalScrollBarVisibility="Auto"
-                                            StepDelta="0.411">
+                                                          PanningMode="VerticalOnly"
+                                                          SnapsToDevicePixels="False"
+                                                          ScrollViewer.CanContentScroll="False"
+                                                          VerticalScrollBarVisibility="Auto"
+                                                          StepDelta="0.411">
                                         <ItemsPresenter x:Name="ItemsPresenter"
-                                                KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                                        KeyboardNavigation.DirectionalNavigation="Contained"/>
                                     </local:MyScrollViewer>
                                 </Border>
                             </Grid>
@@ -685,7 +685,7 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="HasItems"
-                                Value="false">
+                                 Value="false">
                             <Setter Property="Height"
                                     TargetName="dropDownBorder"
                                     Value="26"/>
@@ -696,7 +696,7 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsEditable"
-                    Value="True">
+                     Value="True">
                 <Setter Property="IsTabStop"
                         Value="False"/>
                 <Setter Property="Template">
@@ -707,27 +707,27 @@
                                         CornerRadius="3"
                                         BorderThickness="1"/>
                                 <ToggleButton Margin="0,0,1.5,0"
-                                        Foreground="{Binding BorderBrush,ElementName=PART_Border}"
-                                        IsTabStop="False"
-                                        SnapsToDevicePixels="False"
-                                        Focusable="False"
-                                        IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}"
-                                        ClickMode="Press"/>
+                                              Foreground="{Binding BorderBrush,ElementName=PART_Border}"
+                                              IsTabStop="False"
+                                              SnapsToDevicePixels="False"
+                                              Focusable="False"
+                                              IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}"
+                                              ClickMode="Press"/>
                                 <local:MyTextBox x:Name="PART_EditableTextBox"
-                                        BackColorNormal="Transparent"
-                                        BackColorSelect="Transparent"
-                                        BorderThickness="0"
-                                        Margin="1.5,0,21.5,0"
-                                        Padding="0"
-                                        VerticalAlignment="Center"
-                                        Hint="{TemplateBinding Hint}"/>
+                                                 BackColorNormal="Transparent"
+                                                 BackColorSelect="Transparent"
+                                                 BorderThickness="0"
+                                                 Margin="1.5,0,21.5,0"
+                                                 Padding="0"
+                                                 VerticalAlignment="Center"
+                                                 Hint="{TemplateBinding Hint}"/>
                                 <Popup x:Name="PART_Popup"
-                                        SnapsToDevicePixels="True"
-                                        VerticalOffset="-1.5"
-                                        AllowsTransparency="True"
-                                        IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                                        Placement="Bottom"
-                                        PopupAnimation="Fade"
+                                       SnapsToDevicePixels="True"
+                                       VerticalOffset="-1.5"
+                                       AllowsTransparency="True"
+                                       IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                       Placement="Bottom"
+                                       PopupAnimation="Fade"
                                        Width="{TemplateBinding Width}">
                                     <Grid x:Name="PanPopup">
                                         <!--<Border Background="White" CornerRadius="3" />-->
@@ -740,11 +740,11 @@
                                                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                                 Background="#DDffffff">
                                             <local:MyScrollViewer x:Name="DropDownScrollViewer"
-                                                    ScrollViewer.CanContentScroll="False"
-                                                    VerticalScrollBarVisibility="Auto"
-                                                    StepDelta="0.42">
+                                                                  ScrollViewer.CanContentScroll="False"
+                                                                  VerticalScrollBarVisibility="Auto"
+                                                                  StepDelta="0.42">
                                                 <ItemsPresenter x:Name="ItemsPresenter"
-                                                        KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                                                KeyboardNavigation.DirectionalNavigation="Contained"/>
                                             </local:MyScrollViewer>
                                         </Border>
                                     </Grid>
@@ -752,7 +752,7 @@
                             </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="HasItems"
-                                        Value="false">
+                                         Value="false">
                                     <Setter Property="Height"
                                             TargetName="dropDownBorder"
                                             Value="26"/>
@@ -809,13 +809,13 @@
                             <SolidColorBrush Color="{DynamicResource ColorObjectSemiTransparent}"/>
                         </Border.Background>
                         <Path x:Name="path"
-                                Width="15"
-                                RenderTransformOrigin="0.3,0.5"
-                                HorizontalAlignment="Right"
-                                Data="M1,1L4.5,4.5L8,1"
-                                StrokeThickness="1.5"
-                                Stroke="{TemplateBinding Foreground}"
-                                VerticalAlignment="Center">
+                              Width="15"
+                              RenderTransformOrigin="0.3,0.5"
+                              HorizontalAlignment="Right"
+                              Data="M1,1L4.5,4.5L8,1"
+                              StrokeThickness="1.5"
+                              Stroke="{TemplateBinding Foreground}"
+                              VerticalAlignment="Center">
                             <Path.RenderTransform>
                                 <RotateTransform/>
                             </Path.RenderTransform>
@@ -823,13 +823,13 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked"
-                                Value="True">
+                                 Value="True">
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard Storyboard.TargetName="path"
-                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)">
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)">
                                         <DoubleAnimation To="180"
-                                                Duration="0:0:0.2">
+                                                         Duration="0:0:0.2">
                                             <DoubleAnimation.EasingFunction>
                                                 <CircleEase EasingMode="EaseOut"/>
                                             </DoubleAnimation.EasingFunction>
@@ -840,9 +840,9 @@
                             <Trigger.ExitActions>
                                 <BeginStoryboard>
                                     <Storyboard  Storyboard.TargetName="path"
-                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)">
+                                                 Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)">
                                         <DoubleAnimation To="0"
-                                                Duration="0:0:0.2">
+                                                         Duration="0:0:0.2">
                                             <DoubleAnimation.EasingFunction>
                                                 <CircleEase EasingMode="EaseOut"/>
                                             </DoubleAnimation.EasingFunction>
@@ -890,17 +890,17 @@
                                     Margin="0,0,0,0"/>
                             <Grid>
                                 <local:RatioControl Width="5"
-                                        HorizontalAlignment="Left"
-                                        Margin="-1,0,0,0"
-                                        HeightRatio="0"
-                                        x:Name="PART_Ratio">
+                                                    HorizontalAlignment="Left"
+                                                    Margin="-1,0,0,0"
+                                                    HeightRatio="0"
+                                                    x:Name="PART_Ratio">
                                     <Border Grid.Row="1"
                                             CornerRadius="2"
                                             Background="{DynamicResource ColorBrush3}"
                                             Opacity="1"/>
                                 </local:RatioControl>
                                 <ContentPresenter Content="{TemplateBinding Content}"
-                                        Margin="5,5,5,5"/>
+                                                  Margin="5,5,5,5"/>
                             </Grid>
                         </Grid>
                     </Border>
@@ -923,10 +923,10 @@
                             Margin="-20,0,0,0"
                             Background="{TemplateBinding Background}">
                         <TextBlock Text="{TemplateBinding Text}"
-                                Foreground="{TemplateBinding Foreground}"
-                                FontSize="13"
-                                VerticalAlignment="Center"
-                                Margin="33,5,8,5"/>
+                                   Foreground="{TemplateBinding Foreground}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"
+                                   Margin="33,5,8,5"/>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -934,44 +934,44 @@
         <Setter Property="Background">
             <Setter.Value>
                 <LinearGradientBrush StartPoint="0,1"
-                        EndPoint="1,0">
+                                     EndPoint="1,0">
                     <LinearGradientBrush.GradientStops>
                         <GradientStop Color="#D70A8EFC"
-                                Offset="0"/>
+                                      Offset="0"/>
                         <GradientStop Color="#D7259BFC"
-                                Offset="1"/>
+                                      Offset="1"/>
                     </LinearGradientBrush.GradientStops>
                 </LinearGradientBrush>
             </Setter.Value>
         </Setter>
         <Style.Triggers>
             <Trigger Property="ColorType"
-                    Value="Red">
+                     Value="Red">
                 <Setter Property="Background">
                     <Setter.Value>
                         <LinearGradientBrush StartPoint="0,1"
-                                EndPoint="1,0">
+                                             EndPoint="1,0">
                             <LinearGradientBrush.GradientStops>
                                 <GradientStop Color="#D7FF2B00"
-                                        Offset="0"/>
+                                              Offset="0"/>
                                 <GradientStop Color="#D7FF350B"
-                                        Offset="1"/>
+                                              Offset="1"/>
                             </LinearGradientBrush.GradientStops>
                         </LinearGradientBrush>
                     </Setter.Value>
                 </Setter>
             </Trigger>
             <Trigger Property="ColorType"
-                    Value="Green">
+                     Value="Green">
                 <Setter Property="Background">
                     <Setter.Value>
                         <LinearGradientBrush StartPoint="0,1"
-                                EndPoint="1,0">
+                                             EndPoint="1,0">
                             <LinearGradientBrush.GradientStops>
                                 <GradientStop Color="#D71DA01D"
-                                        Offset="0"/>
+                                              Offset="0"/>
                                 <GradientStop Color="#D721B121"
-                                        Offset="1"/>
+                                              Offset="1"/>
                             </LinearGradientBrush.GradientStops>
                         </LinearGradientBrush>
                     </Setter.Value>
@@ -990,8 +990,8 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:MyRadioBox}">
                     <Grid Background="Transparent"
-                            MinWidth="20"
-                            Height="20">
+                          MinWidth="20"
+                          Height="20">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="20"/>
                             <ColumnDefinition Width="Auto"/>
@@ -1009,23 +1009,23 @@
                                 CornerRadius="1000"
                                 RenderTransformOrigin="0.5,0.5"/>
                         <Ellipse IsHitTestVisible="False"
-                                Grid.Column="0"
-                                x:Name="PART_Dot"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Width="9"
-                                Height="9"
-                                Opacity="0"
-                                StrokeThickness="0"
-                                RenderTransformOrigin="0.5,0.5"/>
+                                 Grid.Column="0"
+                                 x:Name="PART_Dot"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center"
+                                 Width="9"
+                                 Height="9"
+                                 Opacity="0"
+                                 StrokeThickness="0"
+                                 RenderTransformOrigin="0.5,0.5"/>
                         <TextBlock IsHitTestVisible="False"
-                                Grid.Column="1"
-                                x:Name="PART_Text"
-                                FontSize="13"
-                                Padding="0"
-                                Margin="6,0,0,0"
-                                VerticalAlignment="Center"
-                                Text="{TemplateBinding Text}"/>
+                                   Grid.Column="1"
+                                   x:Name="PART_Text"
+                                   FontSize="13"
+                                   Padding="0"
+                                   Margin="6,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Text="{TemplateBinding Text}"/>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
@@ -1040,8 +1040,8 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:MyCheckBox}">
                     <Grid Background="Transparent"
-                            MinWidth="20"
-                            Height="20">
+                          MinWidth="20"
+                          Height="20">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="20"/>
                             <ColumnDefinition Width="Auto"/>
@@ -1059,29 +1059,28 @@
                                 CornerRadius="3"
                                 RenderTransformOrigin="0.5,0.5"/>
                         <Path IsHitTestVisible="False"
-                                Grid.Column="0"
-                                x:Name="PART_Dot"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Width="12"
-                                Height="12"
-                                Opacity="0"
-                                RenderTransformOrigin="0.5,0.5"
-                                Data="M0,6 L1.5,4.5 L4.5,7.5 L10.5,1.5 L12,3 L4.5,10.5 L0,6"/>
+                              Grid.Column="0"
+                              x:Name="PART_Dot"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Width="12"
+                              Height="12"
+                              Opacity="0"
+                              RenderTransformOrigin="0.5,0.5"
+                              Data="M0,6 L1.5,4.5 L4.5,7.5 L10.5,1.5 L12,3 L4.5,10.5 L0,6"/>
                         <TextBlock IsHitTestVisible="False"
-                                Grid.Column="1"
-                                x:Name="PART_Text"
-                                FontSize="13"
-                                Padding="0"
-                                Margin="6,0,0,0"
-                                VerticalAlignment="Center"
-                                Text="{TemplateBinding Text}"/>
+                                   Grid.Column="1"
+                                   x:Name="PART_Text"
+                                   FontSize="13"
+                                   Padding="0"
+                                   Margin="6,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Text="{TemplateBinding Text}"/>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
-
     <Style TargetType="{x:Type local:MySlider}">
         <Setter Property="ForeColorNormal" Value="{DynamicResource ColorObjectBg0}"/>
         <Setter Property="ForeColorHover" Value="{DynamicResource ColorObject3}"/>
@@ -1098,7 +1097,7 @@
                                     <Ellipse HorizontalAlignment="Right" Width="10" Height="10" 
                                          StrokeThickness="1.2"
                                          ToolTip="{TemplateBinding ValueToolTip}"
-                                         ToolTipService.Placement="Relative" ToolTipService.InitialShowDelay="0" ToolTipService.VerticalOffset="15" ToolTipService.HorizontalOffset="-10"
+                                         ToolTipService.Placement="Bottom" ToolTipService.InitialShowDelay="0"
                                          Fill="{DynamicResource ColorBrushBg0}" x:Name="PART_ShapeDot" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"
                                          Margin="-5,0,-5,0"/>
                                 </Grid>

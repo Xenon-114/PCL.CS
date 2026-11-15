@@ -141,7 +141,7 @@ public sealed class DownloadTask : IMyTask
                 RequestConfiguration =
                 {
                     UserAgent = $"{HttpServer.DefaultHeaderSign} Mozilla/5.0 AppleWebKit/537.36 Chrome/63.0.3239.132 Safari/537.36",
-                    Headers = ["Referer: http://C#.PCL.Alpha/"]
+                    Headers = ["Referer: http://CS.PCL.Alpha/"]
                 },
 
                 CustomHttpClientFactory = () => Owner.HttpClient
