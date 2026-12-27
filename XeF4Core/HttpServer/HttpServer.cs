@@ -10,6 +10,7 @@ namespace XeF4Core;
 /// <summary>
 /// Http服务
 /// </summary>
+[Obsolete("等待迁移")]
 public static class HttpServer
 {
     /// <summary>

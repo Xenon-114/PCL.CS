@@ -110,7 +110,7 @@ namespace PCL.CS.Controls
         }
         private static ImageSource LoadBitmap(Stream stream)
         {
-            if (stream is null) throw new ArgumentNullException(nameof(Stream));
+            if (stream is null) throw new ArgumentNullException(nameof(stream));
             var bmp = new BitmapImage();
             bmp.BeginInit();
             bmp.StreamSource = stream;

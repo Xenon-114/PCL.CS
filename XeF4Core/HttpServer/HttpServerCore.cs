@@ -11,6 +11,7 @@ namespace XeF4Core;
 
 
 
+[Obsolete("等待迁移")]
 internal static class HttpServerCore
 {
     // 全局单例 HttpClient（根据你的需求配置）

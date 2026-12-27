@@ -53,18 +53,19 @@ public class LoaderCollection : LoaderBase
     /// </summary>
     /// <param name="task">任务</param>
     /// <param name="dependencies">依赖项</param>
-    public void AddTask(LoaderBase task, params LoaderBase[] dependencies)
+    public void AddTask(LoaderBase task, params LoaderBase[]? dependencies)
     {
         lock (loaders)
         {
             if (loaders.Contains(task)) throw new InvalidOperationException("无法重复添加任务");
             List<LoaderBase> deps = new();
-            foreach (var dp in dependencies)
-            {
-                if (deps.Contains(dp)) continue;
-                if (!loaders.Contains(dp)) throw new InvalidOperationException("未找到依赖项");
-                deps.Add(dp);
-            }
+            if (!dependencies.IsNullOrEmpty())
+                foreach (var dp in dependencies)
+                {
+                    if (deps.Contains(dp)) continue;
+                    if (!loaders.Contains(dp)) throw new InvalidOperationException("未找到依赖项");
+                    deps.Add(dp);
+                }
             foreach (var dp in deps)
             {
                 if (!ByDeps.TryGetValue(dp, out var list))
@@ -173,7 +174,36 @@ public class LoaderCollection : LoaderBase
             var task = await Task.WhenAny(RunningTasks);
             RunningTasks.Remove(task);
             var loader = await task;
-            token.ThrowIfCancellationRequested();
+            if (token.IsCancellationRequested)
+            {
+                void FinishTask(LoaderBase loader)
+                {
+                    if (loader.State is LoaderState.Completed)
+                    {
+                        succeedTasks.Add(loader);
+                        if (ByDeps.TryGetValue(loader, out var bdps))
+                            foreach (var i in bdps)
+                            {
+                                UpdateTask(i);
+                            }
+                    }
+                    else
+                    {
+                        lock (UseableLoader)
+                            UseableLoader.Add(loader);
+                    }
+                }
+                FinishTask(loader);
+                while (RunningTasks.Count > 0)
+                {
+                    task = await Task.WhenAny(RunningTasks);
+                    RunningTasks.Remove(task);
+                    loader = await task;
+                    FinishTask(loader);
+                }
+                token.ThrowIfCancellationRequested();
+                return;
+            }
             if (loader.State != LoaderState.Completed)
             {
                 if (GetLoaderImp(loader) != 0)
@@ -217,5 +247,20 @@ public class LoaderCollection : LoaderBase
             if (w == 0) return 1;
             return val / w;
         }
+    }
+    /// <inheritdoc/>
+    protected override async ValueTask OnAbandon()
+    {
+        await base.OnAbandon();
+        foreach (var i in loaders)
+            if (i.State is not LoaderState.Waiting)
+            {
+                if (i.State is LoaderState.Running)
+                {
+                    i.Cancel();
+                    await i;
+                }
+                await i.DisposeAsync();
+            }
     }
 }

@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using XeF4Core.Loader;
 
 namespace XeF4Core.MinecraftCore;
 
@@ -160,23 +161,29 @@ public class Minecraft : IDisposable
     /// </summary>
     /// <returns></returns>
     public bool IsAprilFool() => IsAprilFool(this);
+    /// <summary>
+    /// 文件校验补全任务
+    /// </summary>
+    public LoaderBase? FileCheckTask { get; private set; }
 
     /// <summary>
     /// 进行文件校验补全
     /// </summary>
     /// <returns></returns>
     /// <exception cref="JsonException"></exception>
-    public IMyTask FileChecks() => FileChecks(DefaultDownloader ?? throw new NullReferenceException("请使用FileChecks(Downloader)函数"));
+    public LoaderBase FileChecks() => FileChecks(DefaultDownloader ?? throw new NullReferenceException("请使用FileChecks(Downloader)函数"));
     
     /// <summary>
     /// 进行文件校验补全
     /// </summary>
     /// <returns></returns>
     /// <exception cref="JsonException"></exception>
-    public IMyTask FileChecks(Downloader downloader)
+    public LoaderBase FileChecks(Downloader downloader)
     {
         ThrowIfNotAvailable();
-        FileCheckTask tasks = new();
+        var Task = FileCheckTask;
+        if (Task is not null && Task.State is LoaderState.Running) return Task;
+        List<(string Url, string Path)> tasks = [];
         if (MinecraftJson.Downloads?.Client is not null)
         {
             Artifact client = MinecraftJson.Downloads.Client;
@@ -185,9 +192,8 @@ public class Minecraft : IDisposable
             if (!CorePath.Exists || Minecraft.ComputeFileSha1(CorePath) != Sha1)
             {
                 CorePath.Delete();
-                var dltsk = downloader.Download(url, CorePath.FullName);
                 Core.Log($"开始下载游戏本体：{url} => {CorePath.FullName}");
-                tasks.downloads.Add(dltsk);
+                tasks.Add((url, CorePath.FullName));
             }
         }
         if (MinecraftJson.Libraries is not null)
@@ -219,29 +225,40 @@ public class Minecraft : IDisposable
                     //不给我下就跳过
                     if (lib.Downloads?.Artifact?.Url is not null)
                     {
-                        var dltsk = downloader.Download(lib.Downloads.Artifact.Url, LocalPath);
-                        tasks.downloads.Add(dltsk);
+                        tasks.Add((lib.Downloads.Artifact.Url, LocalPath));
                     }
                 }
             }
-        return tasks;
+        FileCheckTask = new LoaderDownload(downloader, "下载原版支持库文件", tasks);
+        async void After()
+        {
+            if (FileCheckTask is null) return;
+            await FileCheckTask;
+            if (FileCheckTask.State is LoaderState.Completed) FileCheckTask = null;
+        }
+        After();
+        return FileCheckTask;
     }
+    /// <summary>
+    /// 资源校验补全任务
+    /// </summary>
+    public LoaderBase? AssetsCheckTask { get; private set; }
     /// <summary>
     /// 进行资源文件补全
     /// </summary>
     /// <returns></returns>
     /// <exception cref="NullReferenceException"></exception>
-    public IMyTask AssetsChecks() => AssetsChecks(DefaultDownloader ?? throw new NullReferenceException("请使用AssetsChecks(Downloader)函数"));
+    public LoaderBase AssetsChecks() => AssetsChecks(DefaultDownloader ?? throw new NullReferenceException("请使用AssetsChecks(Downloader)函数"));
     /// <summary>
     /// 进行资源文件补全
     /// </summary>
     /// <param name="downloader"></param>
     /// <returns></returns>
     /// <exception cref="JsonException"></exception>
-    public IMyTask AssetsChecks(Downloader downloader)
+    public LoaderBase AssetsChecks(Downloader downloader)
     {
         ThrowIfNotAvailable();
-        AssetsCheckTask assetsCheck = new();
+        LoaderCollection assetsCheck = new("下载原版资源文件");
         if (MinecraftJson.AssetIndex is not null)
         {
             //1、解析映射
@@ -249,12 +266,21 @@ public class Minecraft : IDisposable
             string? indexUrl = assetIndex.Url;
             string? indexSha1 = assetIndex.Sha1;
 
+            string indexPath = Path.Combine(PublicPath.FullName, "assets", "indexes", $"{assetIndex.Id}.json");
+            Core.Log($"开始下载资源索引文件：{indexUrl} => {indexPath}");
+            LoaderDownload task = null;
+            if (indexPath is not null&& indexUrl is not null&&(!File.Exists(indexPath) || Minecraft.ComputeFileSha1(indexPath) != indexSha1))
+            {
+                task = new LoaderDownload(downloader, "下载资源索引文件", [(indexUrl, indexPath)]);
+                assetsCheck.AddTask(task);
+                assetsCheck.SetProcessWeight(task, 4);
+            }
             async Task CheckAssets()
             {
-                string indexPath = Path.Combine(PublicPath.FullName, "assets", "indexes", $"{assetIndex.Id}.json");
-                Core.Log($"开始下载资源索引文件：{indexUrl} => {indexPath}");
-                if (!File.Exists(indexPath) || false) //Minecraft.ComputeFileSha1(indexPath) != indexSha1;
-                    await downloader.Download(indexUrl, indexPath);
+                if(task is not null)
+                {
+                    if (task.Exception is not null) throw task.Exception;
+                }
                 Core.Log($"下载资源索引文件完成");
                 using var fStream = File.OpenRead(indexPath);
                 var Index = JsonSerializer.Deserialize<MinecraftAssetsIndex>(fStream);
@@ -264,14 +290,14 @@ public class Minecraft : IDisposable
                 foreach (var assetIndex in Index.Objects)
                 {
                     var Hash = assetIndex.Value.Hash;
-                    string subDir = Hash.Substring(0, 2);
+                    string subDir = Hash[..2];
                     string localPath = Path.Combine(PublicPath.FullName, "assets", "objects", subDir, Hash);
                     if (!File.Exists(localPath) || new FileInfo(localPath).Length != assetIndex.Value.Size)
                     {
                         // 下载：https://resources.download.minecraft.net/<hash前两位>/<hash>
                         string url = $"https://resources.download.minecraft.net/{subDir}/{Hash}";
                         Core.Log($"下载资源文件：{url} => {localPath}");
-                        assetsCheck.downloads.Add(downloader.Download(url, localPath));
+                        //assetsCheck.downloads.Add(downloader.Download(url, localPath));
                     }
                 }
             }
@@ -417,31 +443,6 @@ public class Minecraft : IDisposable
         Cancellation?.Cancel();
     }
     private CancellationTokenSource Cancellation { get; set; } = new();
-
-    /// <summary>
-    /// 下载任务
-    /// </summary>
-    public class MinecraftDownloadTask : IMyTaskList
-    {
-#pragma warning disable CS1591 // 缺少对公共可见类型或成员的 XML 注释
-        public IReadOnlyCollection<IMyTask> Children => _tasks;
-        internal readonly List<IMyTask> _tasks = [];
-        public double Progress { get; }
-        public string Name { get; set; } = "下载Minecraft";
-        internal readonly TaskCompletionSource<object?> Finishing = new();
-        private Task? Waiter = null;
-        public TaskAwaiter GetAwaiter() => (Finishing.Task as Task).GetAwaiter();
-
-        public void Wait() => Finishing.Task.Wait();
-        public Task WaitAsync()
-        {
-            Waiter ??= Task.Run(async () => { await Finishing.Task; });
-            return Waiter;
-        }
-        internal readonly TaskCompletionSource<Minecraft> Mc = new();
-        public Minecraft Minecraft => Mc.Task.Result;
-#pragma warning restore CS1591 // 缺少对公共可见类型或成员的 XML 注释
-    }
     /// <summary>
     /// 下载一个版本
     /// </summary>
@@ -486,28 +487,33 @@ public class Minecraft : IDisposable
         string JsonPath = Path.Combine(directory.FullName, $"{Name}.json");
 
         if (File.Exists(JsonPath)) File.Delete(JsonPath);
-        if (Minecrafts.TryGetValue(JsonPath, out var result)) result.Dispose();
+        if (Minecrafts.TryGetValue(JsonPath, out var __result)) __result.Dispose();
 
-        MinecraftDownloadTask task = new();
+        MinecraftDownloadTask task = new("下载MC");
 
-        var dwnldtask1 = downloader.Download(version.Url ?? throw new ArgumentException($"{nameof(version)}中的参数不合法！"), JsonPath);
+        var dwnldtask1 = new LoaderDownload(downloader,[(version.Url ?? throw new ArgumentException($"{nameof(version)}中的参数不合法！"), JsonPath)]);
 
-        task._tasks.Add(dwnldtask1);
-
-        CheckTask checkTaskFile = new();
-        checkTaskFile.Name = "下载原版库文件";
-        Minecraft? mc = null;
-        async Task FileDownload()
+        task.AddTask(dwnldtask1);
+        TaskCompletionSource<Minecraft> result = new();
+        LoaderTask InstallMinecraft = new(Install,"安装MC");
+        async Task Install(CancellationToken token,LoaderTask.LoaderTaskInfo info)
         {
-            try
             {
-                await dwnldtask1;
+                MinecraftJsonInfomation jsonInfomation = JsonSerializer.Deserialize<MinecraftJsonInfomation>(File.ReadAllText(JsonPath)) ?? new();
+                jsonInfomation.ClientVersion = jsonInfomation.Id;
+                jsonInfomation.Id = Name;
+                File.WriteAllText(JsonPath, JsonSerializer.Serialize(jsonInfomation));
             }
-            catch (Exception ex)
-            {
-                task.Finishing.SetException(ex);
-                throw;
-            }
+            var mc = FromJsonPath(JsonPath);
+            mc.PublicPath = PublicPath;
+            result.SetResult(mc);
+        }
+        task.AddTask(InstallMinecraft, dwnldtask1);
+        LoaderTask checkTaskFile = new LoaderTask(FileDownload, "下载原版库文件");
+        Minecraft? mc = null;
+        async Task FileDownload(CancellationToken token,LoaderTask.LoaderTaskInfo info)
+        {
+            await dwnldtask1;
             //1、预先修改Json文件
             {
                 MinecraftJsonInfomation jsonInfomation = JsonSerializer.Deserialize<MinecraftJsonInfomation>(File.ReadAllText(JsonPath)) ?? new();
@@ -517,26 +523,19 @@ public class Minecraft : IDisposable
             }
             mc = FromJsonPath(JsonPath);
             mc.PublicPath = PublicPath;
-            task.Mc.SetResult(mc);
-            int FailCounter = 0;
             while (true)
                 try
                 {
                     var checkTask = mc.FileChecks(downloader);
-                    checkTaskFile.GetProgress = () => checkTask.Progress;
                     await checkTask;
                     return;
                 }
-                catch
+                catch(Exception ex)
                 {
                     if (mc.Cancellation.IsCancellationRequested) return;
-                    FailCounter++;
-                    if (FailCounter > 9) return;
-                    await Task.Delay(600);
+                    throw ex;
                 }
         }
-        Task FileTask = FileDownload();
-        checkTaskFile.Task = FileTask;
 
         CheckTask checkTaskAssets = new();
         async Task AssetsDownload()

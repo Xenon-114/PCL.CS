@@ -20,12 +20,12 @@ public static class Extensions
     /// <summary>
     /// 创建ResourceReferenceExpression的创建器
     /// </summary>
-    private static readonly ResourceReferenceCreator ResourceReferenceFactory;
+    private static ResourceReferenceCreator ResourceReferenceFactory => field ??= GetFactory();
 
     internal delegate object ResourceReferenceCreator(object Name);
-
-    static Extensions()
+    private static ResourceReferenceCreator GetFactory()
     {
+
         Type resourceRefType = typeof(FrameworkElement).Assembly.GetType(
             "System.Windows.ResourceReferenceExpression"
         );
@@ -40,7 +40,7 @@ public static class Extensions
         ilCodes.Emit(OpCodes.Ldarg_0);
         ilCodes.Emit(OpCodes.Newobj, Ctor);
         ilCodes.Emit(OpCodes.Ret);
-        ResourceReferenceFactory = (ResourceReferenceCreator)Factory.CreateDelegate(typeof(ResourceReferenceCreator));
+        return (ResourceReferenceCreator)Factory.CreateDelegate(typeof(ResourceReferenceCreator));
     }
     /// <summary>
     /// 设置资源引用。
@@ -55,9 +55,7 @@ public static class Extensions
         else if (Object is FrameworkContentElement FCElement)
             FCElement.SetResourceReference(Property, Name);
         else
-        {
             Object.SetValue(Property, ResourceReferenceFactory.Invoke(Name));
-        }
     }
     ///
     public static PropertyPath ToPropertyPath(this DependencyProperty Property)

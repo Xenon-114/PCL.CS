@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Threading;
+
+namespace XeF4Core.Loader;
 /// <summary>
 /// LoaderTask的Awaiter
 /// </summary>
@@ -14,10 +17,11 @@ public class LoaderAwaiter : INotifyCompletion, ICriticalNotifyCompletion
         public ExecutionContext? ExecContext { get; } = execContext;
         public readonly void ExecuteContinuation()
         {
+            InvokeWithSyncContext(this);
             static void InvokeWithSyncContext(OnCompleteEvent completeEvent)
             {
                 if (completeEvent.SyncContext is not null)
-                    completeEvent.SyncContext.Post(static (state) => ((OnCompleteEvent)state!).Action.Invoke(), completeEvent);
+                    completeEvent.SyncContext.Post(static (state) => InvokeAction((OnCompleteEvent)state), completeEvent);
                 else
                 {
                     try
@@ -28,23 +32,33 @@ public class LoaderAwaiter : INotifyCompletion, ICriticalNotifyCompletion
                     {
                         ThreadPool.UnsafeQueueUserWorkItem(static (state) =>
                         {
-                            ((OnCompleteEvent)state!).Action.Invoke();
+                            InvokeAction((OnCompleteEvent)state);
                         }, completeEvent);
                         return;
                     }
-                    completeEvent.Action.Invoke();
+                    InvokeAction(completeEvent);
                 }
             }
-            if (ExecContext is not null)
-                ExecutionContext.Run(ExecContext, static (state) => InvokeWithSyncContext((OnCompleteEvent)state), this);
-            else
-                InvokeWithSyncContext(this);
+            static void InvokeAction(OnCompleteEvent completeEvent)
+            {
+                try
+                {
+                    if (completeEvent.ExecContext is not null)
+                        ExecutionContext.Run(completeEvent.ExecContext, static (state) => ((OnCompleteEvent)state).Action.Invoke(), completeEvent);
+                    else
+                        completeEvent.Action.Invoke();
+                }
+                catch (Exception ex)//哪个SB抛了个异常出来
+                {
+                    Debug.WriteLine(ex);
+                }
+            }
         }
     }
     /// <summary>
     /// 等待器信息
     /// </summary>
-    public class LoaderAwaiterInfomation
+    public class LoaderAwaiterInformation
     {
         /// <summary>
         /// 当前是否需要等待
@@ -61,17 +75,17 @@ public class LoaderAwaiter : INotifyCompletion, ICriticalNotifyCompletion
             }
         } = false;
         /// <summary>
-        /// 当 <see cref="LoaderAwaiter.LoaderAwaiterInfomation.NeedAwait"/> 由 <see langword="true"/> 切换为 <see langword="false"/> 时触发
+        /// 当 <see cref="LoaderAwaiter.LoaderAwaiterInformation.NeedAwait"/> 由 <see langword="true"/> 切换为 <see langword="false"/> 时触发
         /// </summary>
         public event Action? OnCompleted;
     }
-    private readonly LoaderAwaiterInfomation Infomation;
+    private readonly LoaderAwaiterInformation Infomation;
     /// <summary>
     /// LoaderTask的Awaiter
     /// </summary>
-    public LoaderAwaiter(out LoaderAwaiterInfomation infomation)
+    public LoaderAwaiter(out LoaderAwaiterInformation infomation)
     {
-        Infomation = infomation = new LoaderAwaiterInfomation();
+        Infomation = infomation = new LoaderAwaiterInformation();
         Infomation.OnCompleted += () =>
         {
             OnCompleteEvent[] action;

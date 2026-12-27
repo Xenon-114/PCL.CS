@@ -18,6 +18,7 @@ namespace XeF4Core;
 /// <summary>
 /// 下载状态
 /// </summary>
+[Obsolete("等待迁移")]
 public enum DownloadStatus
 {
     /// <summary>
@@ -49,6 +50,7 @@ public enum DownloadStatus
 /// <summary>
 /// 下载任务
 /// </summary>
+[Obsolete("等待迁移")]
 public sealed class DownloadTask : IMyTask
 {
     /// <summary>
@@ -190,6 +192,7 @@ public sealed class DownloadTask : IMyTask
 /// <summary>
 /// 下载器。需要实例化。
 /// </summary>
+[Obsolete("等待迁移")]
 public class Downloader
 {
 

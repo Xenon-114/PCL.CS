@@ -2,42 +2,18 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System;
+using XeF4Core.Loader;
+using System.Threading;
 
 namespace XeF4Core.MinecraftCore;
 #pragma warning disable CS1591 // 缺少对公共可见类型或成员的 XML 注释
-public class MinecraftDownloadTask : IMyTaskList
+public class MinecraftDownloadTask : LoaderCollection
 {
-    IReadOnlyCollection<IMyTask> IMyTaskList.Children => Tasks;
-    private IMyTask[] Tasks { get; }
-    public double Progress => throw new System.NotImplementedException();
-
-    public string? Name => throw new System.NotImplementedException();
-
-    TaskAwaiter ITask.GetAwaiter()
+    public MinecraftDownloadTask(string name) : base(name)
     {
-        throw new System.NotImplementedException();
     }
-
-    void ITask.Wait()
-    {
-        throw new System.NotImplementedException();
-    }
-
-    Task ITask.WaitAsync()
-    {
-        throw new System.NotImplementedException();
-    }
-
-    private DownloadTask JsonDownloadTask;
-    private AssetsCheckTask AssetsCheck;
-    private FileCheckTask FileCheck;
-    public MinecraftDownloadTask(DownloadTask jsonDownloadTask, AssetsCheckTask assetsCheck, FileCheckTask fileCheck)
-    {
-        JsonDownloadTask = jsonDownloadTask;
-        AssetsCheck = assetsCheck;
-        FileCheck = fileCheck;
-        Tasks = [jsonDownloadTask, assetsCheck, fileCheck];
-    }
+    internal TaskCompletionSource<Minecraft> source = new ();
+    public Task<Minecraft> Result => source.Task;
 }
 #region 下载任务
 public class FileCheckTask : IMyTask

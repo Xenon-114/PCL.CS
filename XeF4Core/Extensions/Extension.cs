@@ -10,6 +10,8 @@ using System.Threading.Tasks;
 
 using JsonPropertyAttribute = System.Text.Json.Serialization.JsonPropertyNameAttribute;
 using System.Text.Json.Serialization;
+using System.Net.Http;
+using XeF4Core.HttpService;
 
 namespace XeF4Core;
 
@@ -130,6 +132,13 @@ public static class Extensions
     /// <returns></returns>
     public static bool IsNullOrEmpty<T>([System.Diagnostics.CodeAnalysis.NotNullWhen(false)] this T[]? Array) => Array is null || Array.Length == 0;
     /// <summary>
+    /// 判断一个集合是不是空的
+    /// </summary>
+    /// <typeparam name="T">集合储存的类型</typeparam>
+    /// <param name="Array">集合</param>
+    /// <returns></returns>
+    public static bool IsNullOrEmpty<T>([System.Diagnostics.CodeAnalysis.NotNullWhen(false)] this ICollection<T>? Array) => Array is null || Array.Count == 0;
+    /// <summary>
     /// 对一个可空类型进行非空断言
     /// </summary>
     /// <typeparam name="T"></typeparam>
@@ -210,6 +219,30 @@ public static class Extensions
     /// <returns></returns>
     public static ITask ToITask(this Task task) => new BoxedTask(task);
     #endregion
+    /// <summary>
+    /// 确保请求成功
+    /// </summary>
+    /// <returns>自身</returns>
+    public static HttpResponseMessage EnsureSuccess(this HttpResponseMessage message)
+    {
+        if (message.IsSuccessStatusCode) return message;
+        string ExceptionMessage = message.StatusCode switch
+        {
+            System.Net.HttpStatusCode.BadRequest => "请求参数错误 (400)",
+            System.Net.HttpStatusCode.Unauthorized => "登录已过期或未授权 (401)",
+            System.Net.HttpStatusCode.Forbidden => "无权限访问 (403)",
+            System.Net.HttpStatusCode.NotFound => "请求的资源不存在 (404)",
+            System.Net.HttpStatusCode.RequestTimeout => "请求超时 (408)",
+            System.Net.HttpStatusCode.Conflict => "请求发生冲突 (409)",
+            (System.Net.HttpStatusCode)429 => "请求过于频繁 (429)",
+            System.Net.HttpStatusCode.InternalServerError => "服务器内部错误 (500)",
+            System.Net.HttpStatusCode.BadGateway => "网关错误 (502)",
+            System.Net.HttpStatusCode.ServiceUnavailable => "服务不可用 (503)",
+            System.Net.HttpStatusCode.GatewayTimeout => "网关超时 (504)",
+            _ => $"请求失败 ({(int)message.StatusCode})"
+        };
+        throw new MyHttpRequestException($"请求失败: {ExceptionMessage} ({message.ReasonPhrase})", message.StatusCode, message);
+    }
 }
 
 /// <summary>

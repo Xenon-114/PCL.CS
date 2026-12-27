@@ -10,7 +10,7 @@ namespace PCL.CS.Modules
 {
     public static class Net
     {
-        public static readonly Downloader NetDownloader = new Downloader();
+        public static readonly XeF4Core.Downloader NetDownloader = new();
 
         public static DownloadTask Download(string url,string localPath)
         {

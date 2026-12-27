@@ -1,0 +1,65 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!-- 那个，你先在这撑着，等我的新下载器做好 -->
+    <PropertyGroup>
+        <TargetFrameworks>netstandard2.0</TargetFrameworks>
+        <LangVersion>15.0</LangVersion>
+        <Version>5.10.1</Version>
+        <Title>Downloader</Title>
+        <Authors>Behzad Khosravifar</Authors>
+        <Company>bezzad</Company>
+        <Description>Fast and reliable multipart downloader with asynchronous progress events for .NET</Description>
+        <PackageProjectUrl>https://github.com/bezzad/Downloader</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/bezzad/Downloader</RepositoryUrl>
+        <PackageTags>download-manager, downloader, download, idm, internet, streaming, download-file, stream-downloader, multipart-download</PackageTags>
+        <Copyright>Copyright (C) 2019-2026 Behzad Khosravifar</Copyright>
+        <PackageIcon>downloader.png</PackageIcon>
+        <RepositoryType>git</RepositoryType>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <DebugType>embedded</DebugType>
+        <ImplicitUsings>enable</ImplicitUsings>
+
+        <!-- Optional: Publish the repository URL in the built .nupkg (in the NuSpec <Repository> element) -->
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+
+        <!-- Symbols travel INSIDE the package: DebugType=embedded puts the Source Link PDB in the DLL,
+             so we do NOT build a separate symbol package. A .snupkg would contain no .pdb and nuget.org's
+             symbol server rejects it with 400 "does not contain any symbol (.pdb) files". -->
+        <IncludeSymbols>false</IncludeSymbols>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+		<Nullable>Enable</Nullable>
+    </PropertyGroup>
+
+    <!-- Enable AOT Native Package -->
+    <PropertyGroup>
+        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+        <OptimizationPreference>Speed</OptimizationPreference>
+        <StackTraceLineNumbers>true</StackTraceLineNumbers>
+        <UserSecretsId>84ece7ad-57aa-4e9e-af28-35238387c635</UserSecretsId>
+        <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+        <DebugType>full</DebugType>
+        <DebugSymbols>true</DebugSymbols>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Remove="downloader.png" />
+        <None Include="downloader.png">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
+        <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.401" PrivateAssets="all" />
+        <PackageReference Include="System.Net.Http.WinHttpHandler" Version="11.0.1" />
+        <PackageReference Include="System.Text.Json" Version="11.0.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Resource Include="downloader.png" />
+    </ItemGroup>
+</Project>
