@@ -20,14 +20,22 @@ public class LoaderDownload : LoaderBase
     public override string Name { get; }
 #pragma warning restore CS1591 // 缺少对公共可见类型或成员的 XML 注释
 #pragma warning disable CS1591 // 缺少对公共可见类型或成员的 XML 注释
-    public (string Url,string Paths)[] Targets { get; } 
+    public Union<(string Url, string Paths)[], Func<ValueTask<(string Url, string Paths)[]>>> Targets { get; private set; }
 #pragma warning restore CS1591 // 缺少对公共可见类型或成员的 XML 注释
 #pragma warning disable CS1591 // 缺少对公共可见类型或成员的 XML 注释
-    public LoaderDownload(Downloader downloader,string name,IEnumerable<(string Url,string Paths)> targets)
+    public LoaderDownload(Downloader downloader, string name, IEnumerable<(string Url, string Paths)> targets)
 #pragma warning restore CS1591 // 缺少对公共可见类型或成员的 XML 注释
     {
         Downloader = downloader;
-        Targets = [.. targets];
+        Targets = ((string Url, string Paths)[])[.. targets];
+        Name = name;
+    }
+#pragma warning disable CS1591 // 缺少对公共可见类型或成员的 XML 注释
+    public LoaderDownload(Downloader downloader, string name, Func<ValueTask<(string Url, string Paths)[]>> func)
+#pragma warning restore CS1591 // 缺少对公共可见类型或成员的 XML 注释
+    {
+        Downloader = downloader;
+        Targets = func;
         Name = name;
     }
     private readonly HashSet<DownloadTask> tasks = [];
@@ -38,10 +46,10 @@ public class LoaderDownload : LoaderBase
         get
         {
             double p = 0;
-            lock(tasks) 
-                foreach(var task in tasks)
+            lock (tasks)
+                foreach (var task in tasks)
                     p += task.Progress;
-            return p/tasks.Count;
+            return p / tasks.Count;
         }
     }
 
@@ -49,10 +57,22 @@ public class LoaderDownload : LoaderBase
     protected override async Task ExecuteAsync(CancellationToken token)
 #pragma warning restore CS1591 // 缺少对公共可见类型或成员的 XML 注释
     {
+        (string Url, string Paths)[] targets;
+        switch (Targets)
+        {
+            case null:
+                throw new NullReferenceException();
+            case Func<ValueTask<(string Url, string Paths)[]>> func:
+                Targets = targets = await func.Invoke();
+                break;
+            case (string Url, string Paths)[] tar:
+                targets = tar;
+                break;
+        }
         lock (tasks)
-            foreach (var (Url, Paths) in Targets)
+            foreach (var (Url, Paths) in targets)
                 tasks.Add(Downloader.Download(Url, Paths));
-        await Task.WhenAll(tasks.Select(t=>t.WaitAsync()));
+        await Task.WhenAll(tasks.Select(static t => t.WaitAsync()));
     }
 #pragma warning disable CS1591 // 缺少对公共可见类型或成员的 XML 注释
     protected override ValueTask OnAbandon()

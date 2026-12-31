@@ -119,6 +119,10 @@
                 </Border.Background>
             </Border>
 
+            <StackPanel x:Name="PanExtra" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="30">
+                <local:MyButton Content="任务" Height="40" Width="40" Margin="10" ColorType="HighLight" x:Name="BtnExtraDownload"/>
+            </StackPanel>
+
             <StackPanel x:Name="PanHint" IsHitTestVisible="False" UseLayoutRounding="True" SnapsToDevicePixels="True" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,20"/>
 
             <local:MyIconTitleButton x:Name="BtnTitleMin"

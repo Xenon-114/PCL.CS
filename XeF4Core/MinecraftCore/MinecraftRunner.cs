@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using XeF4Core.Loader;
 
 namespace XeF4Core.MinecraftCore;
 
@@ -238,15 +239,15 @@ public partial class MinecraftRunner
     /// </summary>
     /// <returns></returns>
     /// <exception cref="JsonException"></exception>
-    public IMyTaskList FileChecks() => FileChecks(MinecraftDownloader);
+    public LoaderCollection FileChecks() => FileChecks(MinecraftDownloader);
     /// <summary>
     /// 进行文件校验补全
     /// </summary>
     /// <returns></returns>
     /// <exception cref="JsonException"></exception>
-    public IMyTaskList FileChecks(Downloader downloader)
+    public LoaderCollection FileChecks(Downloader downloader)
     {
-        MyTaskList myTaskList = new();
+        LoaderCollection myTaskList = new("文件校验");
         #region 游戏本体检查
         if (Jsons.Downloads?.Client is not null)
         {
@@ -256,14 +257,14 @@ public partial class MinecraftRunner
             if (!minecraft.CorePath.Exists || Minecraft.ComputeFileSha1(minecraft.CorePath) != Sha1)
             {
                 minecraft.CorePath.Delete();
-                var dltsk = downloader.Download(url, minecraft.CorePath.FullName);
+                var dltsk = new LoaderDownload(downloader,"下载游戏本体",[(url, minecraft.CorePath.FullName)]);
                 Core.Log($"开始下载游戏本体：{url} => {minecraft.CorePath.FullName}");
-                myTaskList.Children.Add(dltsk);
+                myTaskList.AddTask(dltsk);
             }
         }
         #endregion
         #region 库检查
-        FileCheckTask tasks = new();
+        List<(string,string)> tasks = [];
         if (Jsons.Downloads?.Client is not null)
         {
             Artifact client = Jsons.Downloads.Client;
@@ -272,9 +273,9 @@ public partial class MinecraftRunner
             if (!minecraft.CorePath.Exists || Minecraft.ComputeFileSha1(minecraft.CorePath) != Sha1)
             {
                 minecraft.CorePath.Delete();
-                var dltsk = downloader.Download(url, minecraft.CorePath.FullName);
+                var dltsk = (url, minecraft.CorePath.FullName);
                 Core.Log($"开始下载游戏本体：{url} => {minecraft.CorePath.FullName}");
-                tasks.downloads.Add(dltsk);
+                tasks.Add(dltsk);
             }
         }
         foreach (var lib in this.Libraries)
@@ -305,15 +306,15 @@ public partial class MinecraftRunner
                 //不给我下就跳过
                 if (lib.Downloads?.Artifact?.Url is not null)
                 {
-                    var dltsk = downloader.Download(lib.Downloads.Artifact.Url, LocalPath);
-                    tasks.downloads.Add(dltsk);
+                    var dltsk = (lib.Downloads.Artifact.Url, LocalPath);
+                    tasks.Add(dltsk);
                 }
             }
         }
-        myTaskList.Children.Add(tasks);
+        myTaskList.AddTask(new LoaderDownload(downloader,"下载原版库文件",tasks));
         #endregion
         #region 资源文件检查
-        myTaskList.Children.Add(minecraft.AssetsChecks(downloader));
+        myTaskList.AddTask(minecraft.AssetsChecks(downloader));
         #endregion
         return myTaskList;
     }

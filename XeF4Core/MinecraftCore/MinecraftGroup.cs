@@ -2,6 +2,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
+using XeF4Core.Loader;
 
 namespace XeF4Core.MinecraftCore;
 
@@ -145,12 +147,17 @@ public class MinecraftGroup : IDisposable,IEnumerable<Minecraft>,IEnumerable
     /// <param name="Name"></param>
     /// <param name="downloader"></param>
     /// <returns></returns>
-    public IMyTask Download(MinecraftVersion version, string Name, Downloader downloader)
+    public LoaderBase Download(MinecraftVersion version, string Name, Downloader downloader)
     {
         ThrowIfNotAvailable();
         DirectoryInfo directory = new(Path.Combine(MinecraftDirectory.FullName, Name));
-        Minecraft.MinecraftDownloadTask result = Minecraft.Download(version, Name, downloader, directory, MinecraftDirectory);
-        result.Mc.Task.GetAwaiter().OnCompleted(() => this.minecrafts.Add(result.Minecraft));
+        MinecraftDownloadTask result = Minecraft.Download(version, Name, downloader, directory, MinecraftDirectory);
+        static async void After(Task<Minecraft> task,MinecraftGroup minecrafts)
+        {
+            var mc=await task;
+            mc.PublicPath=minecrafts.MinecraftDirectory;
+        }
+        After(result.Result,this);
         return result;
     }
 }

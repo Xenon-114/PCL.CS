@@ -33,7 +33,14 @@ public class LoaderTask : LoaderBase
         return Action.Invoke(token, Info);
     }
     /// <inheritdoc/>
-    public override double Process { get => Info.Process; }
+    public override double Process
+    {
+        get => Info.Process switch
+        {
+            double value => value,
+            Func<double> func => func.Invoke()
+        };
+    }
 
     /// <summary>
     /// 任务信息
@@ -43,7 +50,7 @@ public class LoaderTask : LoaderBase
         internal LoaderTaskInfo()
         { }
         ///
-        public double Process { get; set; }
+        public Union<double, Func<double>> Process { get; set; }
     }
     private LoaderTaskInfo Info = new();
 }

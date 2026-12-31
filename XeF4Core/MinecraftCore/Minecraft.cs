@@ -172,7 +172,7 @@ public class Minecraft : IDisposable
     /// <returns></returns>
     /// <exception cref="JsonException"></exception>
     public LoaderBase FileChecks() => FileChecks(DefaultDownloader ?? throw new NullReferenceException("请使用FileChecks(Downloader)函数"));
-    
+
     /// <summary>
     /// 进行文件校验补全
     /// </summary>
@@ -230,13 +230,11 @@ public class Minecraft : IDisposable
                 }
             }
         FileCheckTask = new LoaderDownload(downloader, "下载原版支持库文件", tasks);
-        async void After()
+        static async ValueTask After((LoaderBase loader, Minecraft This) state)
         {
-            if (FileCheckTask is null) return;
-            await FileCheckTask;
-            if (FileCheckTask.State is LoaderState.Completed) FileCheckTask = null;
+            if (state.loader.State is LoaderState.Completed) state.This.FileCheckTask = null;
         }
-        After();
+        FileCheckTask.ContinueWith(After, (FileCheckTask, this));
         return FileCheckTask;
     }
     /// <summary>
@@ -268,25 +266,22 @@ public class Minecraft : IDisposable
 
             string indexPath = Path.Combine(PublicPath.FullName, "assets", "indexes", $"{assetIndex.Id}.json");
             Core.Log($"开始下载资源索引文件：{indexUrl} => {indexPath}");
-            LoaderDownload task = null;
-            if (indexPath is not null&& indexUrl is not null&&(!File.Exists(indexPath) || Minecraft.ComputeFileSha1(indexPath) != indexSha1))
+            LoaderDownload? task = null;
+            if (indexPath is not null && indexUrl is not null && (!File.Exists(indexPath) || Minecraft.ComputeFileSha1(indexPath) != indexSha1))
             {
                 task = new LoaderDownload(downloader, "下载资源索引文件", [(indexUrl, indexPath)]);
                 assetsCheck.AddTask(task);
                 assetsCheck.SetProcessWeight(task, 4);
             }
-            async Task CheckAssets()
+            LoaderDownload assetTask = null!;
+            async ValueTask<(string Url, string Paths)[]> CheckAssets()
             {
-                if(task is not null)
-                {
-                    if (task.Exception is not null) throw task.Exception;
-                }
-                Core.Log($"下载资源索引文件完成");
                 using var fStream = File.OpenRead(indexPath);
                 var Index = JsonSerializer.Deserialize<MinecraftAssetsIndex>(fStream);
-                if (Index is null) return;
+                if (Index is null) return [];
                 var objectPath = Path.Combine(PublicPath.FullName, "assets", "objects");
                 if (!Directory.Exists(objectPath)) Directory.CreateDirectory(objectPath);
+                List<(string Url, string Paths)> tasks = [];
                 foreach (var assetIndex in Index.Objects)
                 {
                     var Hash = assetIndex.Value.Hash;
@@ -296,14 +291,16 @@ public class Minecraft : IDisposable
                     {
                         // 下载：https://resources.download.minecraft.net/<hash前两位>/<hash>
                         string url = $"https://resources.download.minecraft.net/{subDir}/{Hash}";
-                        Core.Log($"下载资源文件：{url} => {localPath}");
+                        // Core.Log($"下载资源文件：{url} => {localPath}");
+                        tasks.Add((url, localPath));
                         //assetsCheck.downloads.Add(downloader.Download(url, localPath));
                     }
                 }
+                return [.. tasks];
             }
             if (indexUrl is not null && indexSha1 is not null)
             {
-                CheckAssets().Wait();
+                assetsCheck.AddTask(new LoaderDownload(downloader, "下载原版资源文件", CheckAssets), task is null ? null : [task]);
                 return assetsCheck;
             }
             else throw new JsonException($"未能解析以下两者之一的值：{nameof(MinecraftJson.AssetIndex.Url)}/{nameof(MinecraftJson.AssetIndex.Sha1)}");
@@ -491,12 +488,11 @@ public class Minecraft : IDisposable
 
         MinecraftDownloadTask task = new("下载MC");
 
-        var dwnldtask1 = new LoaderDownload(downloader,[(version.Url ?? throw new ArgumentException($"{nameof(version)}中的参数不合法！"), JsonPath)]);
+        var dwnldtask1 = new LoaderDownload(downloader, "下载原版Json文件", [(version.Url ?? throw new ArgumentException($"{nameof(version)}中的参数不合法！"), JsonPath)]);
 
         task.AddTask(dwnldtask1);
         TaskCompletionSource<Minecraft> result = new();
-        LoaderTask InstallMinecraft = new(Install,"安装MC");
-        async Task Install(CancellationToken token,LoaderTask.LoaderTaskInfo info)
+        async Task Install()
         {
             {
                 MinecraftJsonInfomation jsonInfomation = JsonSerializer.Deserialize<MinecraftJsonInfomation>(File.ReadAllText(JsonPath)) ?? new();
@@ -508,10 +504,10 @@ public class Minecraft : IDisposable
             mc.PublicPath = PublicPath;
             result.SetResult(mc);
         }
-        task.AddTask(InstallMinecraft, dwnldtask1);
-        LoaderTask checkTaskFile = new LoaderTask(FileDownload, "下载原版库文件");
+        dwnldtask1.ContinueWith(Install);
+        LoaderTask checkTaskFile = new(FileDownload, "下载原版库文件");
         Minecraft? mc = null;
-        async Task FileDownload(CancellationToken token,LoaderTask.LoaderTaskInfo info)
+        async Task FileDownload(CancellationToken token, LoaderTask.LoaderTaskInfo info)
         {
             await dwnldtask1;
             //1、预先修改Json文件
@@ -527,60 +523,31 @@ public class Minecraft : IDisposable
                 try
                 {
                     var checkTask = mc.FileChecks(downloader);
+                    info.Process = (Func<double>)(() => checkTask.Process);
                     await checkTask;
                     return;
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     if (mc.Cancellation.IsCancellationRequested) return;
                     throw ex;
                 }
         }
 
-        CheckTask checkTaskAssets = new();
-        async Task AssetsDownload()
+        LoaderTask checkTaskAssets = new(AssetsDownload, "下载原版资源文件");
+        async Task AssetsDownload(CancellationToken token, LoaderTask.LoaderTaskInfo info)
         {
-            await FileTask;
-            //此时mc已由上面的函数完成
-            if (mc is null)
-            {
-                task.Finishing.SetException(new NullReferenceException());
-                return;
-            }
+            var mc = await result;
             int FailCounter = 0;
             if (mc.Cancellation.IsCancellationRequested) return;
-            while (true)
-                try
-                {
-                    var checkTask = mc.AssetsChecks(downloader);
-                    checkTaskAssets.GetProgress = () => checkTask.Progress;
-                    await checkTask;
-                    break;
-                }
-                catch
-                {
-                    if (mc.Cancellation.IsCancellationRequested) return;
-                    FailCounter++;
-                    if (FailCounter > 20) break;
-                    await Task.Delay(600);
-                }
-            task.Finishing.SetResult(null);
+            var checkTask = mc.AssetsChecks(downloader);
+            info.Process = (Func<double>)(() => checkTask.Process);
+            await checkTask;
         }
-        checkTaskAssets.Task = AssetsDownload();
-        task._tasks.Add(checkTaskFile);
-        task._tasks.Add(checkTaskAssets);
+        task.AddTask(checkTaskFile,dwnldtask1);
+        task.AddTask(checkTaskAssets,dwnldtask1);
+        task.SetImportantTask(dwnldtask1);
         return task;
-    }
-    private class CheckTask : IMyTask
-    {
-        public double Progress { get => GetProgress?.Invoke() ?? 0; }
-        public Func<double>? GetProgress;
-        public string? Name { get; set; }
-
-        public Task? Task;
-        public TaskAwaiter GetAwaiter() => Task?.GetAwaiter() ?? throw new NullReferenceException();
-        public void Wait() => Task?.Wait();
-        public Task WaitAsync() => Task ?? throw new NullReferenceException();
     }
 
     #endregion
