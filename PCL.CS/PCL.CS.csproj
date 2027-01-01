@@ -108,6 +108,9 @@
     <ImageGenTool>$(MSBuildProjectDirectory)\Tools\ImageGenBuilder.exe</ImageGenTool>
     <ProjectPath>$(MSBuildProjectDirectory)</ProjectPath>
     <UserSecretsId>c8133da2-5fb0-4ec1-8cba-a64249ee03ee</UserSecretsId>
+    <Authors>Xenon-114</Authors>
+    <AssemblyVersion>0.0.0.1</AssemblyVersion>
+    <FileVersion>${AssemblyVersion}</FileVersion>
   </PropertyGroup>
   <Target Name="GenerateImagesXaml" BeforeTargets="BeforeBuild" Condition="Exists('$(ImageGenTool)')">
     <!-- 运行小工具，参数用空格分隔 -->

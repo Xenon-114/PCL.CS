@@ -30,7 +30,7 @@ public static class JsonExtensions
         IgnoreReadOnlyProperties = true,
         IgnoreReadOnlyFields = true,
         IncludeFields = false,
-        ReferenceHandler = ReferenceHandler.Preserve,
+        ReferenceHandler = ReferenceHandler.IgnoreCycles,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         WriteIndented = false
     };

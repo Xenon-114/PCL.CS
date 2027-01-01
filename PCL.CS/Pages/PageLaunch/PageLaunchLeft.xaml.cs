@@ -85,6 +85,7 @@ namespace PCL.CS.Pages
         }
         private async void LaunchMinecraft()
         {
+            await Task.Yield();
             BtnLaunch.IsEnabled = false;
             try
             {
@@ -103,6 +104,12 @@ namespace PCL.CS.Pages
                     await Runner.WaitForExitAsync();
                     //Runner.CleanUp();
                 });
+            }
+            catch(Exception ex)
+            {
+                Main.Hint("出现异常", HintColorState.Red);
+                Main.Hint($"{ex.GetType()}:{ex.Message}");
+                Base.Log(ex);
             }
             finally
             {

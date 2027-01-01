@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using XeF4Core.Loader;
@@ -96,7 +97,7 @@ public class MinecraftGroup : IDisposable,IEnumerable<Minecraft>,IEnumerable
                 string JsonPath = Path.Combine(dir.FullName, JsonName + ".json");
                 try
                 {
-                    Core.Log($"尝试从{JsonPath}创建......");
+                    Debug.WriteLine($"尝试从{JsonPath}创建......");
                     Minecraft Mc = Minecraft.FromJsonPath(JsonPath);
                     Mc.PublicPath = directory;
                     minecrafts.Add(Mc);

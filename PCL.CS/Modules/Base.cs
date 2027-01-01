@@ -24,7 +24,6 @@ namespace PCL.CS.Modules
     /// </summary>
     public static class Base
     {
-
         public const BuildType BuildType =
 #if ALPHA
             BuildType.Alpha
@@ -37,6 +36,16 @@ namespace PCL.CS.Modules
 #endif
             ;
         public static readonly VersionCode Version = VersionCode.FromVersion(Assembly.GetEntryAssembly().GetName().Version);
+        public static string VersionDisplay { get; } = $"{BuildType} {Version}";
+        public static readonly int BuildCode = 270101;
+        public static string BuildDisplay { get; } = BuildType switch
+        {
+            BuildType.Debug => 'd',
+            BuildType.Alpha => 'a',
+            BuildType.Beta => 'b',
+            BuildType.Release => 'r',
+            _ => throw new NotImplementedException()
+        } + BuildCode.ToString();
         public static bool OnRunning { get; private set; } = false;
         public static void Initialize()
         {

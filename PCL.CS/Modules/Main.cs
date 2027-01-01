@@ -97,10 +97,12 @@ namespace PCL.CS.Modules
 
         public static void Hint(string Text, HintColorState State = HintColorState.Normal)
         {
+            if (string.IsNullOrWhiteSpace(Text)) return;
             Text = Text.Replace("\n", "").Replace("\r", "");
             async void a()
             {
                 await MainWindow.LoadedTask.Task;
+                Base.Log($"[Hint][{State}]{Text}");
                 try
                 {
                     Base.UIDispatcher.Invoke(() => RunHint(Text, State));

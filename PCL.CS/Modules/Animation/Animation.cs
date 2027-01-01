@@ -130,12 +130,12 @@ namespace PCL.CS.Modules
         private static int Counter = 0;
         private static bool AniLoop(TimeSpan Tick)
         {
-            if (Counter >= 400)
-            {
-                Base.Log($"当前运行动画数量：{AnimationRunTime.Count}");
-                Counter = 0;
-            }
-            Counter++;
+            //if (Counter >= 400)
+            //{
+            //    Base.Log($"当前运行动画数量：{AnimationRunTime.Count}");
+            //    Counter = 0;
+            //}
+            //Counter++;
 
             try
             {

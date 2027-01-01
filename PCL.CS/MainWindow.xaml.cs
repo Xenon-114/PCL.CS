@@ -154,7 +154,7 @@ namespace PCL.CS
             MWindow.PageLeftBackWidth = PgLeftBorder.ActualWidth;
             LoadedTask.SetResult(null);
 
-            _ = Main.ShowMessage(Main.CreateMsg("欢迎使用 PCL.CS ！", "PCL.CS 是由作者 Xenon-114 制作的 PCL 完全重写版\n经过了一年的制作后，终于开始了公测！\n当然了，可以看到，这次的版本有很多赶工的痕迹\n很多的功能都还没有做好......\n\nPCL.CS BETA 0.0.0.1 (b261231)\n 游戏-基本启动测试"));
+            _ = Main.ShowMessage(Main.CreateMsg("欢迎使用 PCL.CS ！", $"PCL.CS 是由作者 Xenon-114 制作的 PCL 完全重写版\n经过了一年的制作后，终于开始了公测！\n当然了，可以看到，这次的版本有很多赶工的痕迹\n很多的功能都还没有做好......\n\nPCL.CS {Base.VersionDisplay} ({Base.BuildDisplay})\n 游戏-基本启动测试"));
         }
         private void MainWindow_Closed(object sender, RoutedEventArgs e)
         {

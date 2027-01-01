@@ -36,6 +36,8 @@ namespace PCL.CS
             Minecraft.Init();
 
             Minecraft.OnSelectGroupChanged += (s, e) => PCL.CS.Modules.Main.Hint($"已选中位于{e?.MinecraftDirectory.FullName}的游戏组");
+
+            Core.OnLogsReceives += (log) => Base.Log($"[Core]{log}");
         }
     }
 }

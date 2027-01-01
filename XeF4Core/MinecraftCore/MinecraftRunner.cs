@@ -415,12 +415,12 @@ public partial class MinecraftRunner
         #region 拼接游戏参数
         foreach (var i in this.JvmArgs)
         {
-            if (Rule.IsRulesEnable(i.Rules))
+            if (Rule.IsRulesEnable(i.Rules, Features))
                 JvmArgs.AddRange(i.ArgumentString);
         }
         foreach (var i in this.GameArgs)
         {
-            if(Rule.IsRulesEnable(i.Rules))
+            if (Rule.IsRulesEnable(i.Rules, Features))
                 GameArgs.AddRange(i.ArgumentString);
         }
         #endregion
